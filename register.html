@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد - النادي الأهلي جدة</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        :root {
+            --ahli-red: #E4002B;
+            --ahli-dark-red: #B00020;
+            --ahli-gold: #FFD700;
+            --dark-bg: #1a1a2e;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            direction: rtl;
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            box-shadow: 0 4px 20px rgba(228, 0, 43, 0.3);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            color: white !important;
+        }
+        
+        .navbar-brand i {
+            color: var(--ahli-gold);
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .registration-container {
+            min-height: calc(100vh - 76px);
+            display: flex;
+            align-items: center;
+            padding: 3rem 0;
+        }
+        
+        .registration-card {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            color: white;
+            padding: 2.5rem;
+            text-align: center;
+        }
+        
+        .registration-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+        
+        .card-body {
+            padding: 2.5rem;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            padding: 0.85rem 1rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--ahli-red);
+            box-shadow: 0 0 0 0.25rem rgba(228, 0, 43, 0.15);
+        }
+        
+        .form-floating label {
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label,
+        .form-floating > .form-select ~ label {
+            color: var(--ahli-red);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 2rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(228, 0, 43, 0.4);
+        }
+        
+        .alert {
+            border-radius: 12px;
+            border: none;
+            padding: 1rem 1.25rem;
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+        }
+        
+        .alert-danger {
+            background: linear-gradient(135deg, #f8d7da 0%, #f1aeb5 100%);
+            color: #721c24;
+        }
+        
+        .alert-warning {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            color: #856404;
+        }
+        
+        .link-primary {
+            color: var(--ahli-red) !important;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .link-primary:hover {
+            color: var(--ahli-dark-red) !important;
+            text-decoration: underline;
+        }
+        
+        .sport-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23E4002B' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--ahli-red);
+            border-color: var(--ahli-red);
+        }
+        
+        .password-strength {
+            height: 4px;
+            border-radius: 2px;
+            background: #e0e0e0;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .strength-weak {
+            width: 33%;
+            background: #dc3545;
+        }
+        
+        .strength-medium {
+            width: 66%;
+            background: #ffc107;
+        }
+        
+        .strength-strong {
+            width: 100%;
+            background: #28a745;
+        }
+        
+        .sport-icon {
+            font-size: 1.2rem;
+            margin-left: 0.5rem;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-right: 4px solid #2196f3;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-trophy me-2"></i>
+                النادي الأهلي - جدة
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="booking.html">حجز موعد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-bookings.html">حجوزاتي</a>
+                    </li>
+                </ul>
+                <div class="navbar-nav">
+                    <a class="nav-link" href="login.html">
+                        <i class="fas fa-sign-in-alt me-1"></i>
+                        تسجيل الدخول
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Section -->
+    <div class="registration-container">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <div class="registration-card">
+                        <div class="card-header">
+                            <div class="registration-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <h2 class="mb-0 fw-bold">إنشاء حساب جديد</h2>
+                            <p class="mb-0 mt-2 opacity-90">انضم إلى عائلة النادي الأهلي الرياضية</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-box">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>مهم:</strong> يرجى اختيار اللعبة التي تشرف عليها عند إنشاء الحساب
+                            </div>
+                            
+                            <div id="alertContainer"></div>
+                            
+                            <form id="registrationForm">
+                                <div class="mb-3">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="fullName" placeholder="الاسم الكامل" required>
+                                        <label for="fullName">
+                                            <i class="fas fa-user me-2"></i>
+                                            الاسم الكامل
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control" id="email" placeholder="البريد الإلكتروني" required>
+                                        <label for="email">
+                                            <i class="fas fa-envelope me-2"></i>
+                                            البريد الإلكتروني
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <div class="form-floating">
+                                        <input type="tel" class="form-control" id="phone" placeholder="رقم الهاتف" required pattern="[0-9+\-\s()]{10,15}">
+                                        <label for="phone">
+                                            <i class="fas fa-phone me-2"></i>
+                                            رقم الهاتف
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">مثال: 0501234567 أو +966501234567</small>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="memberId" placeholder="رقم العضوية" required>
+                                        <label for="memberId">
+                                            <i class="fas fa-id-card me-2"></i>
+                                            رقم العضوية
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="sport" class="form-label fw-bold">
+                                        <i class="fas fa-basketball-ball me-2"></i>
+                                        اللعبة المسؤول عنها <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-select sport-select" id="sport" required>
+                                        <option value="" selected disabled>اختر اللعبة...</option>
+                                        <optgroup label="🏆 الفريق الأول">
+                                            <option value="كرة السلة - فريق أول">🏀 كرة السلة - فريق أول</option>
+                                            <option value="كرة اليد - فريق أول">🤾 كرة اليد - فريق أول</option>
+                                            <option value="الكرة الطائرة - فريق أول">🏐 الكرة الطائرة - فريق أول</option>
+                                        </optgroup>
+                                        <optgroup label="👶 الفئات السنية">
+                                            <option value="كرة السلة - فئات سنية">🏀 كرة السلة - فئات سنية</option>
+                                            <option value="كرة اليد - فئات سنية">🤾 كرة اليد - فئات سنية</option>
+                                            <option value="الكرة الطائرة - فئات سنية">🏐 الكرة الطائرة - فئات سنية</option>
+                                        </optgroup>
+                                    </select>
+                                    <small class="text-muted">سيظهر اسم اللعبة مع حجوزاتك في الجدول</small>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <div class="form-floating">
+                                        <input type="password" class="form-control" id="password" placeholder="كلمة المرور" required minlength="6">
+                                        <label for="password">
+                                            <i class="fas fa-lock me-2"></i>
+                                            كلمة المرور
+                                        </label>
+                                    </div>
+                                    <div class="password-strength mt-2">
+                                        <div class="password-strength-bar" id="strengthBar"></div>
+                                    </div>
+                                    <small class="text-muted" id="strengthText">يجب أن تكون 6 أحرف على الأقل</small>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <div class="form-floating">
+                                        <input type="password" class="form-control" id="confirmPassword" placeholder="تأكيد كلمة المرور" required>
+                                        <label for="confirmPassword">
+                                            <i class="fas fa-lock me-2"></i>
+                                            تأكيد كلمة المرور
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4 form-check">
+                                    <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                                    <label class="form-check-label" for="agreeTerms">
+                                        أوافق على <a href="#" class="link-primary">الشروط والأحكام</a> و<a href="#" class="link-primary">سياسة الخصوصية</a>
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-user-plus me-2"></i>
+                                    إنشاء الحساب
+                                </button>
+                            </form>
+                            
+                            <div class="text-center mt-4">
+                                <p class="text-muted mb-0">
+                                    لديك حساب بالفعل؟ 
+                                    <a href="login.html" class="link-primary">تسجيل الدخول</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            strengthBar.className = 'password-strength-bar';
+            
+            if (strength <= 2) {
+                strengthBar.classList.add('strength-weak');
+                strengthText.textContent = 'ضعيفة - استخدم أحرف كبيرة وأرقام';
+                strengthText.style.color = '#dc3545';
+            } else if (strength <= 3) {
+                strengthBar.classList.add('strength-medium');
+                strengthText.textContent = 'متوسطة - أضف رموز خاصة لزيادة القوة';
+                strengthText.style.color = '#ffc107';
+            } else {
+                strengthBar.classList.add('strength-strong');
+                strengthText.textContent = 'قوية جداً - كلمة مرور آمنة';
+                strengthText.style.color = '#28a745';
+            }
+        });
+
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const memberId = document.getElementById('memberId').value.trim();
+            const sport = document.getElementById('sport').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+            
+            // Clear previous alerts
+            document.getElementById('alertContainer').innerHTML = '';
+            
+            // Validation
+            if (!fullName || !email || !phone || !memberId || !sport || !password || !confirmPassword) {
+                showAlert('يرجى ملء جميع الحقول المطلوبة', 'danger');
+                return;
+            }
+            
+            if (!agreeTerms) {
+                showAlert('يجب الموافقة على الشروط والأحكام', 'danger');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'danger');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showAlert('كلمة المرور وتأكيد كلمة المرور غير متطابقتان', 'danger');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showAlert('تنسيق البريد الإلكتروني غير صحيح', 'danger');
+                return;
+            }
+            
+            // Check if email already exists
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.some(user => user.email === email)) {
+                showAlert('البريد الإلكتروني مستخدم بالفعل', 'danger');
+                return;
+            }
+            
+            // Check if member ID already exists
+            if (users.some(user => user.memberId === memberId)) {
+                showAlert('رقم العضوية مستخدم بالفعل', 'danger');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                fullName: fullName,
+                email: email,
+                phone: phone,
+                memberId: memberId,
+                sport: sport,
+                password: btoa(password), // Simple encoding
+                registrationDate: new Date().toISOString()
+            };
+            
+            // Save user
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Show success message
+            showAlert('تم إنشاء الحساب بنجاح! سيتم توجيهك لصفحة تسجيل الدخول...', 'success');
+            
+            // Reset form
+            document.getElementById('registrationForm').reset();
+            document.getElementById('strengthBar').className = 'password-strength-bar';
+            
+            // Redirect to login page after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        });
+        
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            
+            const icon = type === 'success' ? 'check-circle' : type === 'danger' ? 'exclamation-triangle' : 'info-circle';
+            
+            alert.innerHTML = `
+                <i class="fas fa-${icon} me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            alertContainer.appendChild(alert);
+            
+            // Scroll to alert
+            alertContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (alert.parentNode) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+        
+        // Real-time email validation
+        document.getElementById('email').addEventListener('blur', function() {
+            const email = this.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (email && !emailRegex.test(email)) {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+            }
+        });
+        
+        // Confirm password match indicator
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            
+            if (confirmPassword && password !== confirmPassword) {
+                this.classList.add('is-invalid');
+            } else if (confirmPassword) {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجوزاتي - النادي الأهلي جدة</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        :root {
+            --ahli-red: #E4002B;
+            --ahli-light-red: #FF1744;
+            --ahli-dark-red: #B00020;
+            --ahli-gold: #FFD700;
+            --dark-bg: #1a1a2e;
+            --success-green: #28a745;
+            --warning-yellow: #ffa000;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            direction: rtl;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .stats-cards {
+            margin-top: -2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--ahli-red);
+            margin: 0;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .booking-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .booking-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .booking-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .booking-body {
+            padding: 1.5rem;
+        }
+        
+        .booking-status {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f1aeb5;
+        }
+        
+        .status-completed {
+            background: #cce7ff;
+            color: #004085;
+            border: 1px solid #b8daff;
+        }
+        
+        .booking-date {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--ahli-red);
+            margin-bottom: 0.5rem;
+        }
+        
+        .booking-time {
+            font-size: 1.1rem;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        
+        .booking-details {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+        
+        .btn-cancel-booking {
+            background: var(--ahli-red);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-cancel-booking:hover {
+            background: var(--ahli-dark-red);
+            transform: scale(1.05);
+            color: white;
+        }
+        
+        .btn-book-new {
+            background: var(--success-green);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-book-new:hover {
+            background: #218838;
+            transform: scale(1.05);
+            color: white;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+        
+        .empty-icon {
+            font-size: 4rem;
+            color: #dee2e6;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-tabs {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-tabs .nav-link {
+            border-radius: 10px;
+            margin: 0 0.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-tabs .nav-link.active {
+            background: var(--ahli-red);
+            color: white;
+        }
+        
+        .login-required {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            margin: 2rem auto;
+            max-width: 500px;
+        }
+        
+        .time-until {
+            font-size: 0.9rem;
+            color: var(--warning-yellow);
+            font-weight: 600;
+        }
+        
+        .booking-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .booking-actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-trophy me-2"></i>
+                النادي الأهلي - جدة
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="booking.html">حجز موعد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="my-bookings.html">حجوزاتي</a>
+                    </li>
+                </ul>
+                <div class="navbar-nav">
+                    <div id="authButtons">
+                        <a class="nav-link" href="login.html">
+                            <i class="fas fa-sign-in-alt me-1"></i>
+                            تسجيل الدخول
+                        </a>
+                    </div>
+                    <div id="userInfo" class="d-none">
+                        <span class="navbar-text text-warning">
+                            <i class="fas fa-user me-1"></i>
+                            مرحباً، <span id="userName"></span>
+                        </span>
+                        <button class="btn btn-outline-light btn-sm ms-2" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            خروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold mb-3">حجوزاتي</h1>
+            <p class="lead mb-0">راجع وأدر جميع حجوزات التدريب الخاصة بك</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Login Required Message -->
+        <div id="loginRequired" class="login-required d-none">
+            <i class="fas fa-lock fa-4x text-primary mb-3"></i>
+            <h3>تسجيل الدخول مطلوب</h3>
+            <p class="text-muted mb-4">يجب تسجيل الدخول أولاً لمراجعة حجوزاتك</p>
+            <div class="d-grid gap-2 d-md-flex justify-content-center">
+                <a href="login.html" class="btn btn-primary me-md-2">
+                    <i class="fas fa-sign-in-alt me-2"></i>
+                    تسجيل الدخول
+                </a>
+                <a href="register.html" class="btn btn-outline-primary">
+                    <i class="fas fa-user-plus me-2"></i>
+                    إنشاء حساب جديد
+                </a>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div id="statsSection" class="stats-cards d-none">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--success-green);">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-number" id="totalBookings">0</div>
+                        <div class="stat-label">إجمالي الحجوزات</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--ahli-red);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-number" id="upcomingBookings">0</div>
+                        <div class="stat-label">حجوزات قادمة</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--warning-yellow);">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-number" id="cancelledBookings">0</div>
+                        <div class="stat-label">حجوزات ملغية</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #17a2b8;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-number" id="completedBookings">0</div>
+                        <div class="stat-label">حجوزات مكتملة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div id="filterSection" class="filter-tabs d-none">
+            <ul class="nav nav-pills justify-content-center">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#" data-filter="all">جميع الحجوزات</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-filter="upcoming">القادمة</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-filter="completed">المكتملة</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-filter="cancelled">الملغية</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Bookings List -->
+        <div id="bookingsList" class="d-none">
+            <!-- Bookings will be generated here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state d-none">
+            <i class="fas fa-calendar-times empty-icon"></i>
+            <h3>لا توجد حجوزات</h3>
+            <p class="text-muted mb-4">لم تقم بحجز أي مواعيد تدريب حتى الآن</p>
+            <a href="booking.html" class="btn-book-new">
+                <i class="fas fa-plus me-2"></i>
+                احجز أول موعد
+            </a>
+        </div>
+
+        <!-- Quick Actions -->
+        <div id="quickActions" class="text-center mt-4 d-none">
+            <a href="booking.html" class="btn-book-new">
+                <i class="fas fa-calendar-plus me-2"></i>
+                حجز موعد جديد
+            </a>
+        </div>
+    </div>
+
+    <!-- Cancel Booking Modal -->
+    <div class="modal fade" id="cancelModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">إلغاء الحجز</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                        <h5>هل تريد إلغاء هذا الحجز؟</h5>
+                    </div>
+                    <div id="cancelDetails" class="alert alert-warning">
+                        <!-- Cancel details will be inserted here -->
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        يمكنك إلغاء الحجز قبل موعد التدريب بساعة على الأقل
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">لا، احتفظ بالحجز</button>
+                    <button type="button" class="btn btn-danger" onclick="confirmCancellation()">نعم، إلغاء الحجز</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentUser = null;
+        let allBookings = [];
+        let filteredBookings = [];
+        let pendingCancellation = null;
+        let currentFilter = 'all';
+
+        const dayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        const monthNames = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            if (currentUser) {
+                loadBookings();
+                setupFilterTabs();
+            }
+        });
+
+        function checkLoginStatus() {
+            const userData = localStorage.getItem('currentUser');
+            const authButtons = document.getElementById('authButtons');
+            const userInfo = document.getElementById('userInfo');
+            const loginRequired = document.getElementById('loginRequired');
+            const statsSection = document.getElementById('statsSection');
+            const filterSection = document.getElementById('filterSection');
+            const bookingsList = document.getElementById('bookingsList');
+            const quickActions = document.getElementById('quickActions');
+
+            if (userData) {
+                currentUser = JSON.parse(userData);
+                authButtons.classList.add('d-none');
+                userInfo.classList.remove('d-none');
+                document.getElementById('userName').textContent = currentUser.fullName;
+                
+                loginRequired.classList.add('d-none');
+                statsSection.classList.remove('d-none');
+                filterSection.classList.remove('d-none');
+                bookingsList.classList.remove('d-none');
+                quickActions.classList.remove('d-none');
+            } else {
+                authButtons.classList.remove('d-none');
+                userInfo.classList.add('d-none');
+                
+                loginRequired.classList.remove('d-none');
+                statsSection.classList.add('d-none');
+                filterSection.classList.add('d-none');
+                bookingsList.classList.add('d-none');
+                quickActions.classList.add('d-none');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            currentUser = null;
+            checkLoginStatus();
+        }
+
+        function loadBookings() {
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            allBookings = bookings.filter(b => b.userId === currentUser.id);
+            
+            // Update completed bookings
+            updateBookingStatuses();
+            
+            updateStatistics();
+            filterBookings(currentFilter);
+        }
+
+        function updateBookingStatuses() {
+            const now = new Date();
+            let updated = false;
+
+            allBookings.forEach(booking => {
+                const bookingDate = new Date(booking.date);
+                const [startHour] = booking.timeSlot.split(':');
+                const bookingDateTime = new Date(bookingDate.getFullYear(), bookingDate.getMonth(), bookingDate.getDate(), parseInt(startHour), 0);
+                const endDateTime = new Date(bookingDateTime.getTime() + 2 * 60 * 60 * 1000); // Add 2 hours
+
+                if (booking.status === 'confirmed' && endDateTime < now) {
+                    booking.status = 'completed';
+                    updated = true;
+                }
+            });
+
+            if (updated) {
+                const allStoredBookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+                const updatedStoredBookings = allStoredBookings.map(storedBooking => {
+                    const matchingBooking = allBookings.find(b => b.id === storedBooking.id);
+                    return matchingBooking || storedBooking;
+                });
+                localStorage.setItem('bookings', JSON.stringify(updatedStoredBookings));
+            }
+        }
+
+        function updateStatistics() {
+            const total = allBookings.length;
+            const upcoming = allBookings.filter(b => b.status === 'confirmed' && new Date(b.date) >= new Date()).length;
+            const cancelled = allBookings.filter(b => b.status === 'cancelled').length;
+            const completed = allBookings.filter(b => b.status === 'completed').length;
+
+            document.getElementById('totalBookings').textContent = total;
+            document.getElementById('upcomingBookings').textContent = upcoming;
+            document.getElementById('cancelledBookings').textContent = cancelled;
+            document.getElementById('completedBookings').textContent = completed;
+        }
+
+        function setupFilterTabs() {
+            const filterLinks = document.querySelectorAll('[data-filter]');
+            filterLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Update active tab
+                    filterLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter bookings
+                    const filter = this.getAttribute('data-filter');
+                    currentFilter = filter;
+                    filterBookings(filter);
+                });
+            });
+        }
+
+        function filterBookings(filter) {
+            const now = new Date();
+            
+            switch (filter) {
+                case 'upcoming':
+                    filteredBookings = allBookings.filter(b => 
+                        b.status === 'confirmed' && new Date(b.date) >= now
+                    );
+                    break;
+                case 'completed':
+                    filteredBookings = allBookings.filter(b => b.status === 'completed');
+                    break;
+                case 'cancelled':
+                    filteredBookings = allBookings.filter(b => b.status === 'cancelled');
+                    break;
+                default:
+                    filteredBookings = [...allBookings];
+            }
+            
+            // Sort by date (newest first)
+            filteredBookings.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            displayBookings();
+        }
+
+        function displayBookings() {
+            const bookingsList = document.getElementById('bookingsList');
+            const emptyState = document.getElementById('emptyState');
+
+            if (filteredBookings.length === 0) {
+                bookingsList.classList.add('d-none');
+                emptyState.classList.remove('d-none');
+                
+                // Update empty state message based on filter
+                const emptyIcon = emptyState.querySelector('.empty-icon');
+                const emptyTitle = emptyState.querySelector('h3');
+                const emptyText = emptyState.querySelector('p');
+                
+                switch (currentFilter) {
+                    case 'upcoming':
+                        emptyIcon.className = 'fas fa-calendar-plus empty-icon';
+                        emptyTitle.textContent = 'لا توجد حجوزات قادمة';
+                        emptyText.textContent = 'ليس لديك أي حجوزات قادمة في الوقت الحالي';
+                        break;
+                    case 'completed':
+                        emptyIcon.className = 'fas fa-check-circle empty-icon';
+                        emptyTitle.textContent = 'لا توجد حجوزات مكتملة';
+                        emptyText.textContent = 'لم تكمل أي حجوزات تدريب حتى الآن';
+                        break;
+                    case 'cancelled':
+                        emptyIcon.className = 'fas fa-times-circle empty-icon';
+                        emptyTitle.textContent = 'لا توجد حجوزات ملغية';
+                        emptyText.textContent = 'لم تلغ أي حجوزات';
+                        break;
+                    default:
+                        emptyIcon.className = 'fas fa-calendar-times empty-icon';
+                        emptyTitle.textContent = 'لا توجد حجوزات';
+                        emptyText.textContent = 'لم تقم بحجز أي مواعيد تدريب حتى الآن';
+                }
+                return;
+            }
+
+            bookingsList.classList.remove('d-none');
+            emptyState.classList.add('d-none');
+
+            const bookingsHtml = filteredBookings.map(booking => createBookingCard(booking)).join('');
+            bookingsList.innerHTML = bookingsHtml;
+        }
+
+        function createBookingCard(booking) {
+            const date = new Date(booking.date);
+            const dayName = dayNames[date.getDay()];
+            const day = date.getDate();
+            const month = monthNames[date.getMonth()];
+            const year = date.getFullYear();
+            
+            const formattedDate = `${dayName} ${day} ${month} ${year}`;
+            
+            let statusClass = '';
+            let statusText = '';
+            let statusIcon = '';
+            
+            switch (booking.status) {
+                case 'confirmed':
+                    statusClass = 'status-confirmed';
+                    statusText = 'مؤكد';
+                    statusIcon = 'check-circle';
+                    break;
+                case 'cancelled':
+                    statusClass = 'status-cancelled';
+                    statusText = 'ملغي';
+                    statusIcon = 'times-circle';
+                    break;
+                case 'completed':
+                    statusClass = 'status-completed';
+                    statusText = 'مكتمل';
+                    statusIcon = 'flag-checkered';
+                    break;
+            }
+
+            const now = new Date();
+            const bookingDateTime = new Date(date.getTime());
+            const [startHour] = booking.timeSlot.split(':');
+            bookingDateTime.setHours(parseInt(startHour), 0, 0, 0);
+            
+            const timeDiff = bookingDateTime.getTime() - now.getTime();
+            const hoursUntil = Math.floor(timeDiff / (1000 * 60 * 60));
+            
+            let timeUntilText = '';
+            let canCancel = false;
+            
+            if (booking.status === 'confirmed' && timeDiff > 0) {
+                if (hoursUntil > 24) {
+                    const daysUntil = Math.floor(hoursUntil / 24);
+                    timeUntilText = `<div class="time-until">خلال ${daysUntil} يوم</div>`;
+                } else if (hoursUntil > 1) {
+                    timeUntilText = `<div class="time-until">خلال ${hoursUntil} ساعة</div>`;
+                } else if (hoursUntil === 1) {
+                    timeUntilText = `<div class="time-until">خلال ساعة واحدة</div>`;
+                } else {
+                    timeUntilText = `<div class="time-until text-danger">سيبدأ قريباً</div>`;
+                }
+                
+                // Can cancel if more than 1 hour until booking
+                canCancel = hoursUntil > 1;
+            }
+
+            const actions = booking.status === 'confirmed' && canCancel ? 
+                `<div class="booking-actions">
+                    <button class="btn-cancel-booking" onclick="cancelBooking(${booking.id})">
+                        <i class="fas fa-times me-2"></i>
+                        إلغاء الحجز
+                    </button>
+                </div>` : '';
+
+            return `
+                <div class="booking-card">
+                    <div class="booking-header">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="booking-date">${formattedDate}</div>
+                                <div class="booking-time">
+                                    <i class="fas fa-clock me-2"></i>
+                                    ${booking.timeSlot}
+                                </div>
+                                ${timeUntilText}
+                            </div>
+                            <div class="booking-status ${statusClass}">
+                                <i class="fas fa-${statusIcon} me-2"></i>
+                                ${statusText}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="booking-body">
+                        <div class="booking-details">
+                            <p class="mb-2">
+                                <i class="fas fa-user me-2"></i>
+                                <strong>المتدرب:</strong> ${booking.userName}
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-basketball-ball me-2"></i>
+                                <strong>اللعبة:</strong> <span style="background: #FFD700; color: #1a1a2e; padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 700; font-size: 0.9rem;">${booking.sport || 'غير محدد'}</span>
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-clock me-2"></i>
+                                <strong>مدة التدريب:</strong> ساعتان
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-calendar-plus me-2"></i>
+                                <strong>تاريخ الحجز:</strong> ${formatBookingTime(booking.bookingTime)}
+                            </p>
+                            <p class="mb-0">
+                                <i class="fas fa-id-badge me-2"></i>
+                                <strong>رقم الحجز:</strong> #${booking.id}
+                            </p>
+                        </div>
+                        ${actions}
+                    </div>
+                </div>
+            `;
+        }
+
+        function formatBookingTime(bookingTime) {
+            const date = new Date(bookingTime);
+            const day = date.getDate();
+            const month = monthNames[date.getMonth()];
+            const year = date.getFullYear();
+            const hours = date.getHours();
+            const minutes = date.getMinutes().toString().padStart(2, '0');
+            
+            return `${day} ${month} ${year} - ${hours}:${minutes}`;
+        }
+
+        function cancelBooking(bookingId) {
+            const booking = allBookings.find(b => b.id === bookingId);
+            if (!booking) return;
+
+            pendingCancellation = booking;
+
+            const date = new Date(booking.date);
+            const dayName = dayNames[date.getDay()];
+            const formattedDate = `${dayName} ${date.getDate()} ${monthNames[date.getMonth()]} ${date.getFullYear()}`;
+            
+            document.getElementById('cancelDetails').innerHTML = `
+                <strong>التاريخ:</strong> ${formattedDate}<br>
+                <strong>الوقت:</strong> ${booking.timeSlot}<br>
+                <strong>اللعبة:</strong> ${booking.sport || 'غير محدد'}<br>
+                <strong>رقم الحجز:</strong> #${booking.id}
+            `;
+
+            const modal = new bootstrap.Modal(document.getElementById('cancelModal'));
+            modal.show();
+        }
+
+        function confirmCancellation() {
+            if (!pendingCancellation) return;
+
+            // Update booking status to cancelled
+            pendingCancellation.status = 'cancelled';
+            pendingCancellation.cancellationTime = new Date().toISOString();
+
+            // Update in localStorage
+            const allStoredBookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            const updatedBookings = allStoredBookings.map(b => 
+                b.id === pendingCancellation.id ? pendingCancellation : b
+            );
+            localStorage.setItem('bookings', JSON.stringify(updatedBookings));
+
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('cancelModal'));
+            modal.hide();
+
+            // Show success message
+            showAlert('تم إلغاء الحجز بنجاح', 'info');
+
+            // Refresh bookings
+            loadBookings();
+            
+            pendingCancellation = null;
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.cssText = 'top: 100px; left: 50%; transform: translateX(-50%); z-index: 9999; min-width: 300px;';
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

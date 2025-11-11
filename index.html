@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام حجز التدريبات - النادي الأهلي جدة</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* ألوان النادي الأهلي الاحترافية */
+            --ahli-red: #E4002B;
+            --ahli-dark-red: #B00020;
+            --ahli-light-red: #FF1744;
+            --ahli-gold: #FFD700;
+            --ahli-dark-gold: #FFC700;
+            
+            /* ألوان مساعدة */
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --border-color: #e0e0e0;
+            
+            /* ألوان الحالات */
+            --success: #00c853;
+            --warning: #ffa000;
+            --danger: #d32f2f;
+            --info: #0288d1;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            direction: rtl;
+            min-height: 100vh;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            box-shadow: 0 4px 20px rgba(228, 0, 43, 0.3);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .navbar-brand i {
+            color: var(--ahli-gold);
+            font-size: 1.8rem;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 600;
+            padding: 0.5rem 1rem !important;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            margin: 0 0.2rem;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .login-status {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--ahli-gold) !important;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.5;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero-section .lead {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .hero-section .gold-text {
+            color: var(--ahli-gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(228, 0, 43, 0.4);
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(228, 0, 43, 0.6);
+            background: linear-gradient(135deg, var(--ahli-dark-red) 0%, var(--ahli-red) 100%);
+        }
+        
+        .btn-outline-light {
+            border: 2px solid white;
+            color: white;
+            padding: 0.75rem 2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .btn-outline-light:hover {
+            background: white;
+            color: var(--ahli-red);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--ahli-red);
+            color: var(--ahli-red);
+            padding: 0.75rem 2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--ahli-red);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            background: white;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(228, 0, 43, 0.15);
+        }
+        
+        .feature-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: 0 8px 20px rgba(228, 0, 43, 0.3);
+        }
+        
+        .card h4 {
+            color: var(--ahli-red);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        /* Time Slots Section */
+        .time-slots-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .time-slot {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 1.2rem;
+            margin: 0.8rem 0;
+            border-radius: 15px;
+            border-right: 5px solid var(--ahli-red);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .time-slot:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 6px 20px rgba(228, 0, 43, 0.15);
+        }
+        
+        .badge {
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .bg-primary {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%) !important;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #0f0f1e 100%);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 5rem;
+        }
+        
+        .footer h5, .footer h6 {
+            color: var(--ahli-gold);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: var(--ahli-red);
+            transform: translateX(-3px);
+            display: inline-block;
+        }
+        
+        .footer .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(228, 0, 43, 0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 0.3rem;
+            transition: all 0.3s ease;
+        }
+        
+        .footer .social-links a:hover {
+            background: var(--ahli-red);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Sports Badge */
+        .sports-badge {
+            background: linear-gradient(135deg, var(--ahli-gold) 0%, var(--ahli-dark-gold) 100%);
+            color: var(--dark-bg);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        
+        /* Section Titles */
+        .section-title {
+            color: var(--ahli-red);
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ahli-red), var(--ahli-gold));
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-trophy"></i>
+                النادي الأهلي - جدة
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <i class="fas fa-home me-1"></i>
+                            الرئيسية
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="booking.html">
+                            <i class="fas fa-calendar-plus me-1"></i>
+                            حجز موعد
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-bookings.html">
+                            <i class="fas fa-list-check me-1"></i>
+                            حجوزاتي
+                        </a>
+                    </li>
+                </ul>
+                <div class="navbar-nav">
+                    <div id="authButtons">
+                        <a class="nav-link" href="login.html">
+                            <i class="fas fa-sign-in-alt me-1"></i>
+                            تسجيل الدخول
+                        </a>
+                        <a class="nav-link" href="register.html">
+                            <i class="fas fa-user-plus me-1"></i>
+                            حساب جديد
+                        </a>
+                    </div>
+                    <div id="userInfo" class="d-none">
+                        <span class="navbar-text login-status">
+                            <i class="fas fa-user-circle me-1"></i>
+                            مرحباً، <span id="userName"></span>
+                        </span>
+                        <button class="btn btn-outline-light btn-sm ms-2" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-1"></i>
+                            خروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 class="pulse">
+                    مرحباً بك في <span class="gold-text">النادي الأهلي</span>
+                </h1>
+                <p class="lead">
+                    احجز موعد تدريبك بكل سهولة واستمتع بأفضل التجهيزات الرياضية في جدة
+                </p>
+                <p class="mb-4">
+                    <i class="fas fa-basketball-ball mx-2"></i>
+                    كرة السلة
+                    <i class="fas fa-volleyball-ball mx-2"></i>
+                    الكرة الطائرة
+                    <i class="fas fa-futbol mx-2"></i>
+                    كرة اليد
+                </p>
+                <div class="d-grid gap-3 d-md-flex justify-content-center">
+                    <a href="booking.html" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-calendar-check me-2"></i>
+                        احجز موعدك الآن
+                    </a>
+                    <a href="register.html" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>
+                        إنشاء حساب جديد
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="section-title">لماذا تختار النادي الأهلي؟</h2>
+                <p class="text-muted mt-4 fs-5">نقدم لك أفضل خدمات التدريب الرياضي الاحترافي</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 fade-in">
+                    <div class="card h-100 text-center p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>مواعيد مرنة</h4>
+                        <p class="text-muted">مفتوح 7 أيام في الأسبوع من 8 صباحاً حتى 10 مساءً مع 7 فترات تدريبية يومياً</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="card h-100 text-center p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-basketball-ball"></i>
+                        </div>
+                        <h4>تنوع رياضي</h4>
+                        <p class="text-muted">كرة السلة، كرة اليد، والكرة الطائرة - للفرق الأولى والفئات السنية</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="card h-100 text-center p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <h4>مدربون محترفون</h4>
+                        <p class="text-muted">فريق من أفضل المدربين المؤهلين والمعتمدين لتطوير مهاراتك</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="py-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="text-center mb-5">
+                        <h2 class="section-title">مواعيد التدريب</h2>
+                        <p class="text-muted mt-4 fs-5">كل حصة تدريبية مدتها ساعتان</p>
+                    </div>
+                    <div class="time-slots-section">
+                        <h5 class="text-center mb-4 fw-bold" style="color: var(--ahli-red);">
+                            <i class="fas fa-calendar-week me-2"></i>
+                            الفترات المتاحة يومياً
+                        </h5>
+                        <div class="time-slot">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold"><i class="fas fa-sun me-2"></i>الفترة الصباحية الأولى</span>
+                                <span class="badge bg-primary">8:00 - 10:00 صباحاً</span>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold"><i class="fas fa-sun me-2"></i>الفترة الصباحية الثانية</span>
+                                <span class="badge bg-primary">10:00 - 12:00 ظهراً</span>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold"><i class="fas fa-cloud-sun me-2"></i>فترة الظهيرة الأولى</span>
+                                <span class="badge bg-primary">12:00 - 2:00 ظهراً</span>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold"><i class="fas fa-cloud-sun me-2"></i>فترة بعد الظهر</span>
+                                <span class="badge bg-primary">2:00 - 4:00 عصراً</span>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold"><i class="fas fa-moon me-2"></i>الفترة المسائية الأولى</span>
+                                <span class="badge bg-primary">4:00 - 6:00 مساءً</span>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold"><i class="fas fa-moon me-2"></i>الفترة المسائية الثانية</span>
+                                <span class="badge bg-primary">6:00 - 8:00 مساءً</span>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold"><i class="fas fa-star me-2"></i>الفترة المسائية الأخيرة</span>
+                                <span class="badge bg-primary">8:00 - 10:00 مساءً</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <a href="booking.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calendar-check me-2"></i>
+                            ابدأ الحجز الآن
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sports Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">الألعاب المتاحة</h2>
+                <p class="text-muted mt-4 fs-5">تنوع رياضي لجميع الفئات</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card p-4">
+                        <h4><i class="fas fa-users text-danger me-2"></i>الفريق الأول</h4>
+                        <hr>
+                        <div class="mb-2">
+                            <i class="fas fa-basketball-ball text-warning me-2"></i>
+                            <strong>كرة السلة - فريق أول</strong>
+                        </div>
+                        <div class="mb-2">
+                            <i class="fas fa-hand-paper text-info me-2"></i>
+                            <strong>كرة اليد - فريق أول</strong>
+                        </div>
+                        <div>
+                            <i class="fas fa-volleyball-ball text-success me-2"></i>
+                            <strong>الكرة الطائرة - فريق أول</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card p-4">
+                        <h4><i class="fas fa-child text-primary me-2"></i>الفئات السنية</h4>
+                        <hr>
+                        <div class="mb-2">
+                            <i class="fas fa-basketball-ball text-warning me-2"></i>
+                            <strong>كرة السلة - فئات سنية</strong>
+                        </div>
+                        <div class="mb-2">
+                            <i class="fas fa-hand-paper text-info me-2"></i>
+                            <strong>كرة اليد - فئات سنية</strong>
+                        </div>
+                        <div>
+                            <i class="fas fa-volleyball-ball text-success me-2"></i>
+                            <strong>الكرة الطائرة - فئات سنية</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5">
+        <div class="container">
+            <div class="card" style="background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%); color: white;">
+                <div class="card-body text-center p-5">
+                    <h2 class="fw-bold mb-4">جاهز لبدء رحلتك الرياضية؟</h2>
+                    <p class="lead mb-4">انضم إلى آلاف الرياضيين الذين يثقون في النادي الأهلي</p>
+                    <div class="d-grid gap-3 d-md-flex justify-content-center">
+                        <a href="register.html" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-rocket me-2"></i>
+                            ابدأ الآن
+                        </a>
+                        <a href="#contact" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-phone me-2"></i>
+                            اتصل بنا
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-trophy me-2"></i>النادي الأهلي - جدة</h5>
+                    <p class="mb-3">المؤسسة الرياضية الرائدة في تقديم أفضل خدمات التدريب الرياضي</p>
+                    <p class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>شارع الأمير سلطان، جدة، المملكة العربية السعودية</p>
+                    <p class="mb-2"><i class="fas fa-phone me-2"></i>+966 12 234 5678</p>
+                    <p class="mb-2"><i class="fas fa-envelope me-2"></i><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="21484f474e6140494d480c4b44454540490f424e4c">[email&#160;protected]</a></p>
+                </div>
+                <div class="col-md-3">
+                    <h6>روابط سريعة</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html"><i class="fas fa-chevron-left me-2"></i>الرئيسية</a></li>
+                        <li class="mb-2"><a href="booking.html"><i class="fas fa-chevron-left me-2"></i>حجز موعد</a></li>
+                        <li class="mb-2"><a href="register.html"><i class="fas fa-chevron-left me-2"></i>تسجيل جديد</a></li>
+                        <li class="mb-2"><a href="my-bookings.html"><i class="fas fa-chevron-left me-2"></i>حجوزاتي</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>ساعات العمل</h6>
+                    <p class="mb-1"><strong>السبت - الجمعة</strong></p>
+                    <p class="mb-3">8:00 صباحاً - 10:00 مساءً</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 النادي الأهلي - جدة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+        });
+
+        function checkLoginStatus() {
+            const currentUser = localStorage.getItem('currentUser');
+            const authButtons = document.getElementById('authButtons');
+            const userInfo = document.getElementById('userInfo');
+            const userName = document.getElementById('userName');
+            
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                authButtons.classList.add('d-none');
+                userInfo.classList.remove('d-none');
+                userName.textContent = user.fullName;
+            } else {
+                authButtons.classList.remove('d-none');
+                userInfo.classList.add('d-none');
+            }
+        }
+
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

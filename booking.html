@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد - النادي الأهلي جدة</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        :root {
+            --ahli-red: #E4002B;
+            --ahli-dark-red: #B00020;
+            --ahli-light-red: #FF1744;
+            --ahli-gold: #FFD700;
+            --dark-bg: #1a1a2e;
+            --success: #00c853;
+            --warning: #ffa000;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            direction: rtl;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            box-shadow: 0 4px 20px rgba(228, 0, 43, 0.3);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            color: white !important;
+        }
+        
+        .navbar-brand i {
+            color: var(--ahli-gold);
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 600;
+            padding: 0.5rem 1rem !important;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white !important;
+        }
+        
+        .booking-header {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(228, 0, 43, 0.3);
+        }
+        
+        .week-selector {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin: -30px auto 2rem;
+            max-width: 900px;
+            position: relative;
+            z-index: 100;
+        }
+        
+        .day-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(228, 0, 43, 0.15);
+        }
+        
+        .day-header {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .day-header h4 {
+            margin: 0;
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+        
+        .time-slots {
+            padding: 1.5rem;
+        }
+        
+        .time-slot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem;
+            margin: 0.8rem 0;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .time-slot.available {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            border-color: var(--success);
+            cursor: pointer;
+        }
+        
+        .time-slot.available:hover {
+            background: linear-gradient(135deg, #c8e6c9 0%, #dcedc8 100%);
+            transform: translateX(-5px);
+            box-shadow: 0 5px 20px rgba(0, 200, 83, 0.2);
+        }
+        
+        .time-slot.booked {
+            background: linear-gradient(135deg, #ffebee 0%, #fce4ec 100%);
+            border-color: var(--ahli-red);
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+        
+        .time-slot.my-booking {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border-color: var(--ahli-gold);
+            border-width: 3px;
+        }
+        
+        .slot-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        
+        .slot-time {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--dark-bg);
+        }
+        
+        .slot-duration {
+            color: #757575;
+            font-size: 0.9rem;
+        }
+        
+        .slot-sport {
+            background: var(--ahli-gold);
+            color: var(--dark-bg);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 0.3rem;
+        }
+        
+        .slot-status {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+        }
+        
+        .status-badge {
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status-available {
+            background: var(--success);
+            color: white;
+        }
+        
+        .status-booked {
+            background: var(--ahli-red);
+            color: white;
+        }
+        
+        .status-my-booking {
+            background: var(--ahli-gold);
+            color: var(--dark-bg);
+        }
+        
+        .btn-book {
+            background: linear-gradient(135deg, var(--success) 0%, #00a152 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-book:hover {
+            background: linear-gradient(135deg, #00a152 0%, #00c853 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 200, 83, 0.4);
+            color: white;
+        }
+        
+        .btn-cancel {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-cancel:hover {
+            background: linear-gradient(135deg, var(--ahli-dark-red) 0%, var(--ahli-red) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(228, 0, 43, 0.4);
+            color: white;
+        }
+        
+        .week-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .week-nav button {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(228, 0, 43, 0.3);
+        }
+        
+        .week-nav button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(228, 0, 43, 0.5);
+        }
+        
+        .current-week {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--ahli-red);
+        }
+        
+        .legend {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .legend-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+        }
+        
+        .login-required {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin: 3rem auto;
+            max-width: 600px;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #00a152 100%);
+            border: none;
+            font-weight: 700;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 200, 83, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            border: none;
+            font-weight: 700;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(228, 0, 43, 0.4);
+        }
+        
+        .btn-secondary {
+            border-radius: 50px;
+            font-weight: 700;
+            padding: 0.6rem 1.5rem;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+        
+        .spinner {
+            width: 4rem;
+            height: 4rem;
+            border: 0.4rem solid #f3f3f3;
+            border-top: 0.4rem solid var(--ahli-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-trophy"></i>
+                النادي الأهلي - جدة
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="booking.html">حجز موعد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-bookings.html">حجوزاتي</a>
+                    </li>
+                </ul>
+                <div class="navbar-nav">
+                    <div id="authButtons">
+                        <a class="nav-link" href="login.html">
+                            <i class="fas fa-sign-in-alt me-1"></i>
+                            تسجيل الدخول
+                        </a>
+                    </div>
+                    <div id="userInfo" class="d-none">
+                        <span class="navbar-text" style="background: rgba(255, 215, 0, 0.2); color: #FFD700 !important; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600;">
+                            <i class="fas fa-user-circle me-1"></i>
+                            مرحباً، <span id="userName"></span>
+                        </span>
+                        <button class="btn btn-outline-light btn-sm ms-2" onclick="logout()" style="border-radius: 50px; font-weight: 600;">
+                            <i class="fas fa-sign-out-alt"></i>
+                            خروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Header -->
+    <section class="booking-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold mb-3">
+                <i class="fas fa-calendar-check me-3"></i>
+                حجز موعد التدريب
+            </h1>
+            <p class="lead mb-0">اختر الموعد المناسب لتدريب فريقك واحجز مكانك في الصالة</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Week Selector -->
+        <div class="week-selector">
+            <div class="week-nav">
+                <button type="button" onclick="previousWeek()" title="الأسبوع السابق">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="current-week" id="currentWeek"></div>
+                <button type="button" onclick="nextWeek()" title="الأسبوع التالي">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Login Required Message -->
+        <div id="loginRequired" class="login-required d-none">
+            <i class="fas fa-lock fa-4x mb-4" style="color: var(--ahli-red);"></i>
+            <h3 class="fw-bold" style="color: var(--ahli-red);">تسجيل الدخول مطلوب</h3>
+            <p class="text-muted mb-4 fs-5">يجب تسجيل الدخول أولاً لحجز مواعيد التدريب</p>
+            <div class="d-grid gap-3 d-md-flex justify-content-center">
+                <a href="login.html" class="btn btn-danger btn-lg" style="border-radius: 50px;">
+                    <i class="fas fa-sign-in-alt me-2"></i>
+                    تسجيل الدخول
+                </a>
+                <a href="register.html" class="btn btn-outline-danger btn-lg" style="border-radius: 50px;">
+                    <i class="fas fa-user-plus me-2"></i>
+                    إنشاء حساب جديد
+                </a>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loadingSpinner" class="loading d-none">
+            <div class="spinner"></div>
+            <p class="fs-5 fw-bold" style="color: var(--ahli-red);">جارٍ تحميل المواعيد المتاحة...</p>
+        </div>
+
+        <!-- Legend -->
+        <div id="bookingLegend" class="legend d-none">
+            <h5 class="mb-4 fw-bold" style="color: var(--ahli-red);">
+                <i class="fas fa-info-circle me-2"></i>
+                دليل الحالات
+            </h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%); border: 2px solid #00c853;"></div>
+                        <span>متاح للحجز</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: linear-gradient(135deg, #ffebee 0%, #fce4ec 100%); border: 2px solid #E4002B;"></div>
+                        <span>محجوز</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%); border: 3px solid #FFD700;"></div>
+                        <span>حجزك الحالي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Schedule -->
+        <div id="bookingSchedule" class="d-none">
+            <!-- Days will be generated here -->
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">
+                        <i class="fas fa-calendar-check me-2"></i>
+                        تأكيد الحجز
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-calendar-check fa-4x mb-3" style="color: var(--success);"></i>
+                        <h5 class="fw-bold">هل تريد تأكيد حجز هذا الموعد؟</h5>
+                    </div>
+                    <div id="bookingDetails" class="alert" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-right: 4px solid #2196f3; border-radius: 12px;">
+                        <!-- Booking details will be inserted here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-success" onclick="confirmBooking()">
+                        <i class="fas fa-check me-2"></i>
+                        تأكيد الحجز
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancel Booking Modal -->
+    <div class="modal fade" id="cancelModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">
+                        <i class="fas fa-times-circle me-2"></i>
+                        إلغاء الحجز
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-exclamation-triangle fa-4x mb-3" style="color: var(--warning);"></i>
+                        <h5 class="fw-bold">هل تريد إلغاء هذا الحجز؟</h5>
+                    </div>
+                    <div id="cancelDetails" class="alert" style="background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%); border-right: 4px solid #ffa000; border-radius: 12px;">
+                        <!-- Cancel details will be inserted here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">لا، احتفظ بالحجز</button>
+                    <button type="button" class="btn btn-danger" onclick="confirmCancellation()">
+                        <i class="fas fa-trash me-2"></i>
+                        نعم، إلغاء الحجز
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentWeekStart = new Date();
+        let currentUser = null;
+        let pendingBooking = null;
+        let pendingCancellation = null;
+
+        // Time slots (8am to 10pm, 2-hour sessions)
+        const timeSlots = [
+            { id: 1, start: '08:00', end: '10:00', label: '8:00 - 10:00 صباحاً', icon: 'sun' },
+            { id: 2, start: '10:00', end: '12:00', label: '10:00 - 12:00 ظهراً', icon: 'sun' },
+            { id: 3, start: '12:00', end: '14:00', label: '12:00 - 2:00 ظهراً', icon: 'cloud-sun' },
+            { id: 4, start: '14:00', end: '16:00', label: '2:00 - 4:00 عصراً', icon: 'cloud-sun' },
+            { id: 5, start: '16:00', end: '18:00', label: '4:00 - 6:00 مساءً', icon: 'moon' },
+            { id: 6, start: '18:00', end: '20:00', label: '6:00 - 8:00 مساءً', icon: 'moon' },
+            { id: 7, start: '20:00', end: '22:00', label: '8:00 - 10:00 مساءً', icon: 'star' }
+        ];
+
+        const dayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const dayOfWeek = today.getDay();
+            currentWeekStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - dayOfWeek);
+            
+            checkLoginStatus();
+            if (currentUser) {
+                loadBookingSchedule();
+            }
+        });
+
+        function checkLoginStatus() {
+            const userData = localStorage.getItem('currentUser');
+            const authButtons = document.getElementById('authButtons');
+            const userInfo = document.getElementById('userInfo');
+            const loginRequired = document.getElementById('loginRequired');
+            const bookingLegend = document.getElementById('bookingLegend');
+            const bookingSchedule = document.getElementById('bookingSchedule');
+
+            if (userData) {
+                currentUser = JSON.parse(userData);
+                authButtons.classList.add('d-none');
+                userInfo.classList.remove('d-none');
+                document.getElementById('userName').textContent = currentUser.fullName;
+                
+                loginRequired.classList.add('d-none');
+                bookingLegend.classList.remove('d-none');
+                bookingSchedule.classList.remove('d-none');
+            } else {
+                authButtons.classList.remove('d-none');
+                userInfo.classList.add('d-none');
+                
+                loginRequired.classList.remove('d-none');
+                bookingLegend.classList.add('d-none');
+                bookingSchedule.classList.add('d-none');
+            }
+        }
+
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                localStorage.removeItem('currentUser');
+                currentUser = null;
+                window.location.href = 'index.html';
+            }
+        }
+
+        function loadBookingSchedule() {
+            document.getElementById('loadingSpinner').classList.remove('d-none');
+            
+            setTimeout(() => {
+                updateWeekDisplay();
+                generateSchedule();
+                document.getElementById('loadingSpinner').classList.add('d-none');
+            }, 800);
+        }
+
+        function updateWeekDisplay() {
+            const endDate = new Date(currentWeekStart.getTime() + 6 * 24 * 60 * 60 * 1000);
+            const weekText = `${formatDate(currentWeekStart)} - ${formatDate(endDate)}`;
+            document.getElementById('currentWeek').textContent = weekText;
+        }
+
+        function formatDate(date) {
+            const day = date.getDate().toString().padStart(2, '0');
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            return `${day}/${month}/${date.getFullYear()}`;
+        }
+
+        function generateSchedule() {
+            const scheduleContainer = document.getElementById('bookingSchedule');
+            scheduleContainer.innerHTML = '';
+
+            for (let i = 0; i < 7; i++) {
+                const currentDate = new Date(currentWeekStart.getTime() + i * 24 * 60 * 60 * 1000);
+                const dayCard = createDayCard(currentDate, i);
+                scheduleContainer.appendChild(dayCard);
+            }
+        }
+
+        function createDayCard(date, dayIndex) {
+            const dayCard = document.createElement('div');
+            dayCard.className = 'day-card';
+
+            const dayName = dayNames[date.getDay()];
+            const dayDate = formatDate(date);
+            const isToday = date.toDateString() === new Date().toDateString();
+
+            dayCard.innerHTML = `
+                <div class="day-header">
+                    <h4>${dayName} ${isToday ? '(اليوم)' : ''}</h4>
+                    <p class="mb-0 opacity-90">${dayDate}</p>
+                </div>
+                <div class="time-slots">
+                    ${timeSlots.map(slot => createTimeSlot(date, slot)).join('')}
+                </div>
+            `;
+
+            return dayCard;
+        }
+
+        function createTimeSlot(date, slot) {
+            const slotId = `${formatDateForId(date)}-${slot.id}`;
+            const booking = getBookingStatus(slotId);
+            
+            let slotClass = 'time-slot';
+            let statusHtml = '';
+            let actionButton = '';
+
+            // Check if past time
+            const now = new Date();
+            const slotDateTime = new Date(date.getFullYear(), date.getMonth(), date.getDate(), parseInt(slot.start.split(':')[0]), parseInt(slot.start.split(':')[1]));
+            const isPast = slotDateTime < now;
+
+            if (booking) {
+                if (booking.userId === currentUser.id) {
+                    slotClass += ' my-booking';
+                    statusHtml = `
+                        <div class="status-badge status-my-booking">
+                            <i class="fas fa-user-check"></i>
+                            <span>حجزك</span>
+                        </div>
+                        <div class="slot-sport">${booking.sport}</div>
+                    `;
+                    actionButton = `<button class="btn-cancel" onclick="cancelBooking('${slotId}')">
+                        <i class="fas fa-times me-2"></i>إلغاء
+                    </button>`;
+                } else {
+                    slotClass += ' booked';
+                    statusHtml = `
+                        <div class="status-badge status-booked">
+                            <i class="fas fa-times"></i>
+                            <span>محجوز</span>
+                        </div>
+                        <div class="slot-sport">${booking.sport}</div>
+                    `;
+                    actionButton = '<span class="text-muted fw-bold">غير متاح</span>';
+                }
+            } else if (isPast) {
+                slotClass += ' booked';
+                statusHtml = `
+                    <div class="status-badge status-booked">
+                        <i class="fas fa-clock"></i>
+                        <span>انتهى الوقت</span>
+                    </div>
+                `;
+                actionButton = '<span class="text-muted">انتهى</span>';
+            } else {
+                slotClass += ' available';
+                statusHtml = `
+                    <div class="status-badge status-available">
+                        <i class="fas fa-check"></i>
+                        <span>متاح</span>
+                    </div>
+                `;
+                actionButton = `<button class="btn-book" onclick="bookSlot('${slotId}')">
+                    <i class="fas fa-calendar-plus me-2"></i>احجز
+                </button>`;
+            }
+
+            return `
+                <div class="${slotClass}">
+                    <div class="slot-info">
+                        <div class="slot-time">
+                            <i class="fas fa-${slot.icon} me-2"></i>
+                            ${slot.label}
+                        </div>
+                        <div class="slot-duration">
+                            <i class="fas fa-hourglass-half me-1"></i>
+                            مدة التدريب: ساعتان
+                        </div>
+                    </div>
+                    <div class="slot-status">
+                        ${statusHtml}
+                        ${actionButton}
+                    </div>
+                </div>
+            `;
+        }
+
+        function formatDateForId(date) {
+            return `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
+        }
+
+        function getBookingStatus(slotId) {
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            return bookings.find(b => b.slotId === slotId && b.status === 'confirmed');
+        }
+
+        function bookSlot(slotId) {
+            const [dateStr, slotIdNum] = slotId.split('-');
+            const slot = timeSlots.find(s => s.id == slotIdNum);
+            const date = new Date(dateStr);
+            
+            pendingBooking = {
+                slotId: slotId,
+                date: date,
+                slot: slot
+            };
+
+            document.getElementById('bookingDetails').innerHTML = `
+                <div class="mb-2"><strong>التاريخ:</strong> ${dayNames[date.getDay()]} - ${formatDate(date)}</div>
+                <div class="mb-2"><strong>الوقت:</strong> ${slot.label}</div>
+                <div class="mb-2"><strong>المدة:</strong> ساعتان</div>
+                <div class="mb-2"><strong>اللعبة:</strong> <span style="background: #FFD700; padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 700;">${currentUser.sport}</span></div>
+            `;
+
+            const modal = new bootstrap.Modal(document.getElementById('bookingModal'));
+            modal.show();
+        }
+
+        function confirmBooking() {
+            if (!pendingBooking) return;
+
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            
+            const newBooking = {
+                id: Date.now(),
+                slotId: pendingBooking.slotId,
+                userId: currentUser.id,
+                userName: currentUser.fullName,
+                userEmail: currentUser.email,
+                sport: currentUser.sport,
+                date: pendingBooking.date.toISOString(),
+                timeSlot: pendingBooking.slot.label,
+                bookingTime: new Date().toISOString(),
+                status: 'confirmed'
+            };
+
+            bookings.push(newBooking);
+            localStorage.setItem('bookings', JSON.stringify(bookings));
+
+            const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+            modal.hide();
+
+            showAlert('تم حجز الموعد بنجاح! ✓', 'success');
+            generateSchedule();
+            
+            pendingBooking = null;
+        }
+
+        function cancelBooking(slotId) {
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            const booking = bookings.find(b => b.slotId === slotId && b.userId === currentUser.id);
+            
+            if (!booking) return;
+
+            pendingCancellation = booking;
+
+            const date = new Date(booking.date);
+            document.getElementById('cancelDetails').innerHTML = `
+                <div class="mb-2"><strong>التاريخ:</strong> ${dayNames[date.getDay()]} - ${formatDate(date)}</div>
+                <div class="mb-2"><strong>الوقت:</strong> ${booking.timeSlot}</div>
+                <div class="mb-2"><strong>اللعبة:</strong> ${booking.sport}</div>
+            `;
+
+            const modal = new bootstrap.Modal(document.getElementById('cancelModal'));
+            modal.show();
+        }
+
+        function confirmCancellation() {
+            if (!pendingCancellation) return;
+
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            const updatedBookings = bookings.filter(b => b.id !== pendingCancellation.id);
+            localStorage.setItem('bookings', JSON.stringify(updatedBookings));
+
+            const modal = bootstrap.Modal.getInstance(document.getElementById('cancelModal'));
+            modal.hide();
+
+            showAlert('تم إلغاء الحجز بنجاح', 'info');
+            generateSchedule();
+            
+            pendingCancellation = null;
+        }
+
+        function previousWeek() {
+            currentWeekStart = new Date(currentWeekStart.getTime() - 7 * 24 * 60 * 60 * 1000);
+            loadBookingSchedule();
+        }
+
+        function nextWeek() {
+            currentWeekStart = new Date(currentWeekStart.getTime() + 7 * 24 * 60 * 60 * 1000);
+            loadBookingSchedule();
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert position-fixed';
+            alertDiv.style.cssText = 'top: 100px; left: 50%; transform: translateX(-50%); z-index: 9999; min-width: 350px; border-radius: 15px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.2);';
+            
+            if (type === 'success') {
+                alertDiv.style.background = 'linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%)';
+                alertDiv.style.color = '#155724';
+                alertDiv.style.borderRight = '5px solid #28a745';
+            } else {
+                alertDiv.style.background = 'linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%)';
+                alertDiv.style.color = '#0c5460';
+                alertDiv.style.borderRight = '5px solid #17a2b8';
+            }
+            
+            alertDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'} me-2"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.style.transition = 'all 0.3s ease';
+                alertDiv.style.opacity = '0';
+                alertDiv.style.transform = 'translateX(-50%) translateY(-20px)';
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.remove();
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
