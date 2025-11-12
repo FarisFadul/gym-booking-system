@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحديث الملف الشخصي - النادي الأهلي جدة</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        :root {
+            --ahli-red: #E4002B;
+            --ahli-dark-red: #B00020;
+            --ahli-gold: #FFD700;
+            --dark-bg: #1a1a2e;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            direction: rtl;
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            box-shadow: 0 4px 20px rgba(228, 0, 43, 0.3);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            color: white !important;
+        }
+        
+        .navbar-brand i {
+            color: var(--ahli-gold);
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 600;
+        }
+        
+        .update-container {
+            min-height: calc(100vh - 76px);
+            display: flex;
+            align-items: center;
+            padding: 3rem 0;
+        }
+        
+        .update-card {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            color: white;
+            padding: 2.5rem;
+            text-align: center;
+        }
+        
+        .card-body {
+            padding: 2.5rem;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            padding: 0.85rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--ahli-red);
+            box-shadow: 0 0 0 0.25rem rgba(228, 0, 43, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ahli-red) 0%, var(--ahli-dark-red) 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 2rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(228, 0, 43, 0.4);
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-right: 4px solid #2196f3;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .alert {
+            border-radius: 12px;
+            border: none;
+            padding: 1rem 1.25rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-trophy me-2"></i>
+                النادي الأهلي - جدة
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="booking.html">حجز موعد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-bookings.html">حجوزاتي</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Update Section -->
+    <div class="update-container">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <div class="update-card">
+                        <div class="card-header">
+                            <i class="fas fa-user-edit fa-3x mb-3"></i>
+                            <h2 class="mb-0 fw-bold">تحديث الملف الشخصي</h2>
+                            <p class="mb-0 mt-2 opacity-90">أضف اللعبة المسؤول عنها</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-box">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>تحديث مهم:</strong> يرجى اختيار اللعبة المسؤول عنها لتتمكن من حجز المواعيد
+                            </div>
+                            
+                            <div id="alertContainer"></div>
+                            
+                            <form id="updateForm">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">
+                                        <i class="fas fa-user me-2"></i>
+                                        الاسم
+                                    </label>
+                                    <input type="text" class="form-control" id="fullName" readonly>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">
+                                        <i class="fas fa-envelope me-2"></i>
+                                        البريد الإلكتروني
+                                    </label>
+                                    <input type="email" class="form-control" id="email" readonly>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label for="sport" class="form-label fw-bold">
+                                        <i class="fas fa-basketball-ball me-2"></i>
+                                        اللعبة المسؤول عنها <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-select" id="sport" required>
+                                        <option value="" selected disabled>اختر اللعبة...</option>
+                                        <optgroup label="🏆 الفريق الأول">
+                                            <option value="كرة السلة - فريق أول">🏀 كرة السلة - فريق أول</option>
+                                            <option value="كرة اليد - فريق أول">🤾 كرة اليد - فريق أول</option>
+                                            <option value="الكرة الطائرة - فريق أول">🏐 الكرة الطائرة - فريق أول</option>
+                                        </optgroup>
+                                        <optgroup label="👶 الفئات السنية">
+                                            <option value="كرة السلة - فئات سنية">🏀 كرة السلة - فئات سنية</option>
+                                            <option value="كرة اليد - فئات سنية">🤾 كرة اليد - فئات سنية</option>
+                                            <option value="الكرة الطائرة - فئات سنية">🏐 الكرة الطائرة - فئات سنية</option>
+                                        </optgroup>
+                                    </select>
+                                    <small class="text-muted">ستظهر هذه اللعبة مع جميع حجوزاتك في الجدول</small>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>
+                                    حفظ التحديثات
+                                </button>
+                            </form>
+                            
+                            <div class="text-center mt-4">
+                                <a href="booking.html" class="text-muted">
+                                    <i class="fas fa-arrow-right me-1"></i>
+                                    العودة إلى صفحة الحجز
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const userData = localStorage.getItem('currentUser');
+            if (!userData) {
+                alert('يرجى تسجيل الدخول أولاً');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            currentUser = JSON.parse(userData);
+            
+            // Fill form with current user data
+            document.getElementById('fullName').value = currentUser.fullName;
+            document.getElementById('email').value = currentUser.email;
+            
+            // If user already has a sport, select it
+            if (currentUser.sport) {
+                document.getElementById('sport').value = currentUser.sport;
+            }
+        });
+
+        document.getElementById('updateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const sport = document.getElementById('sport').value;
+            
+            if (!sport) {
+                showAlert('يرجى اختيار اللعبة', 'danger');
+                return;
+            }
+            
+            // Update current user
+            currentUser.sport = sport;
+            
+            // Update in users array
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (userIndex !== -1) {
+                users[userIndex].sport = sport;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            
+            // Update current user in localStorage
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            showAlert('تم تحديث الملف الشخصي بنجاح! سيتم توجيهك لصفحة الحجز...', 'success');
+            
+            setTimeout(() => {
+                window.location.href = 'booking.html';
+            }, 2000);
+        });
+        
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            
+            const icon = type === 'success' ? 'check-circle' : 'exclamation-triangle';
+            
+            alert.innerHTML = `
+                <i class="fas fa-${icon} me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            alertContainer.appendChild(alert);
+            
+            setTimeout(() => {
+                if (alert.parentNode) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
